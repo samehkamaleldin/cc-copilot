@@ -4,8 +4,8 @@
 
 cc-copilot runs a small local proxy that translates between Claude Code and
 GitHub Copilot's model API, and wires Claude Code up to use it with **no
-claude.ai login required**. You get Claude (Opus 5.5, Sonnet 5, Haiku 4.5),
-GPT-6 Astra/Sol/Luna, and GPT-5.6 Sol, all billed through your existing Copilot subscription.
+claude.ai login required**. You get Claude (Opus 5.5, Sonnet 5.5, Haiku 5.5),
+GPT-6.2 Astra/Sol, GPT-6.1 Terra, GPT-6 Luna, and GPT-5.6 Sol, all billed through your existing Copilot subscription.
 
 ```
 ┌────────────┐   Anthropic Messages    ┌────────── cc-copilot ──────────┐   GitHub Copilot
@@ -56,10 +56,10 @@ Then just run **`claude`** — no login screen, and the `/model` picker offers:
 | Picker entry | Model                 | Notes                            |
 | ------------ | --------------------- | -------------------------------- |
 | `opus`       | Claude Opus 5.5       | 1M context                       |
-| `sonnet`     | Claude Sonnet 5       | 1M context                       |
-| `haiku`      | Claude Haiku 4.5      | fast / background                |
-| `fable`      | GPT-6 Astra           | 1M context, reasoning effort     |
-| custom row   | GPT-6 Sol             | 1M context, reasoning effort     |
+| `sonnet`     | Claude Sonnet 5.5     | 1M context                       |
+| `haiku`      | Claude Haiku 5.5      | fast / background                |
+| `fable`      | GPT-6.2 Astra         | 1M context, reasoning effort     |
+| custom row   | GPT-6.2 Sol           | 1M context, reasoning effort     |
 
 New sessions default to GPT-5.6 Sol Ultra (max effort, 1M). Switch in-session
 with `/model sonnet`, `/model fable`, etc. Models without a picker row are still
@@ -73,7 +73,7 @@ cc-copilot uses three ideas, each documented in [`docs/`](docs/):
 
 1. **A translating shim.** Claude Code speaks the Anthropic Messages API.
    Copilot serves Claude models natively on `/v1/messages`, GPT models such as
-   GPT-6 Astra and GPT-5.6 Sol on the OpenAI Responses API (`/v1/responses`),
+   GPT-6.2 Astra and GPT-5.6 Sol on the OpenAI Responses API (`/v1/responses`),
    and older models on `/chat/completions`. The shim routes each request to the right endpoint and
    translates formats (including streaming) where they differ. See
    [docs/architecture.md](docs/architecture.md).
