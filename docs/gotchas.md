@@ -136,6 +136,15 @@ route it through the Responses API instead. (Untested whether `gpt-5.4` is serve
 on `/v1/responses`.) The configured GPT models use `/v1/responses`, where the
 field is `max_output_tokens`, so this does not apply to them.
 
+### 3.3 Responses API function tools default to `strict: true`
+If a function tool omits `strict`, `/v1/responses` treats it as strict, which
+makes **every** property required. GPT models then fill each optional Claude
+Code parameter with a placeholder — `Read {"pages":""}`, `Grep {"type":"",
+"head_limit":0,"-C":0}`, `Bash {"timeout":0}`, `Agent {"subagent_type":""}` —
+and tool calls fail or misbehave (especially in subagents). Claude Code's
+schemas aren't strict-compatible anyway (optional props, no
+`additionalProperties:false`), so `mapTools` sends `strict: false`.
+
 ---
 
 ## 4. Streaming (SSE)

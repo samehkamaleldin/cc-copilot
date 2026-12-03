@@ -322,6 +322,7 @@ test("anthropicToResponses maps tools and tool_choice", () => {
   assert.deepEqual(out.tools, [{
     type: "function", name: "Read", description: "read",
     parameters: { type: "object", properties: { p: { type: "string" } } },
+    strict: false,
   }]);
   assert.equal(out.tool_choice, "required");
 });

@@ -294,6 +294,11 @@ function mapToolChoice(tc) {
 // Map Anthropic tools[] -> Responses API function tools. Only custom (function)
 // tools are supported: each has a name and a JSON-schema input_schema that
 // becomes the function `parameters`.
+//
+// `strict` must be explicitly false: the Responses API defaults it to true,
+// which forces every property to be required, so the model fills each optional
+// param with a placeholder ("pages":"", "head_limit":0, "timeout":0, ...) and
+// Claude Code tool calls fail or misbehave. See docs/gotchas.md §3.3.
 function mapTools(tools) {
   if (!Array.isArray(tools)) return null;
   const fns = tools
@@ -303,6 +308,7 @@ function mapTools(tools) {
       name: t.name,
       description: t.description ?? "",
       parameters: t.input_schema ?? { type: "object", properties: {} },
+      strict: false,
     }));
   return fns.length ? fns : null;
 }
