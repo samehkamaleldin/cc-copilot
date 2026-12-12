@@ -25,7 +25,7 @@ User config is merged over the bundled defaults. After editing, run
   "aliases": {
     "opus":   "claude-opus-5-5[1m]",
     "sonnet": "claude-sonnet-5-5[1m]",
-    "haiku":  "claude-haiku-5-5",
+    "haiku":  "mai-code-2",
     "fable":  "gpt-6.2-astra[1m]",
     "gpt-56-sol":       "gpt-5.6-sol",
     "gpt-56-sol-ultra": "gpt-5.6-sol",
@@ -41,10 +41,10 @@ User config is merged over the bundled defaults. After editing, run
   },
 
   // Written directly to Claude Code's `model` setting.
-  "defaultModel": "gpt-56-sol-ultra[1m]",
+  "defaultModel": "opus",
 
   // Models that ONLY work on Copilot's /v1/responses endpoint.
-  "responsesApiModels": ["gpt-5.6-sol", "gpt-5.6-luna", "gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-astra", "gpt-6.2-sol"],
+  "responsesApiModels": ["gpt-5.6-sol", "gpt-5.6-luna", "gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-astra", "gpt-6.2-sol", "mai-code-2"],
 
   // Optional display name/description for a tier row in the /model picker
   // (emits ANTHROPIC_DEFAULT_<TIER>_MODEL_NAME/_DESCRIPTION). Without a label,
@@ -52,7 +52,7 @@ User config is merged over the bundled defaults. After editing, run
   "tierLabels": {
     "opus":   { "name": "Claude Opus 5.5 (1M)", "description": "Claude Opus 5.5 via GitHub Copilot - 1M context" },
     "sonnet": { "name": "Claude Sonnet 5.5 (1M)", "description": "Claude Sonnet 5.5 via GitHub Copilot - 1M context" },
-    "haiku":  { "name": "Claude Haiku 5.5", "description": "Claude Haiku 5.5 via GitHub Copilot - fast / background" },
+    "haiku":  { "name": "MAI Code 2", "description": "Microsoft MAI Code 2 via GitHub Copilot - fast / background" },
     "fable":  { "name": "GPT-6.2 Astra", "description": "GPT-6.2 Astra via GitHub Copilot - 1M context" }
   },
 
@@ -94,8 +94,8 @@ User config is merged over the bundled defaults. After editing, run
   "ANTHROPIC_DEFAULT_OPUS_MODEL_NAME": "Claude Opus 5.5 (1M)",
   "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5[1m]",
   "ANTHROPIC_DEFAULT_SONNET_MODEL_NAME": "Claude Sonnet 5.5 (1M)",
-  "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-5-5",
-  "ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME": "Claude Haiku 5.5",
+  "ANTHROPIC_DEFAULT_HAIKU_MODEL": "mai-code-2",
+  "ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME": "MAI Code 2",
   "ANTHROPIC_DEFAULT_FABLE_MODEL": "gpt-6.2-astra[1m]",
   "ANTHROPIC_DEFAULT_FABLE_MODEL_NAME": "GPT-6.2 Astra",
   "ANTHROPIC_CUSTOM_MODEL_OPTION": "gpt-6.2-sol[1m]",
@@ -108,12 +108,11 @@ User config is merged over the bundled defaults. After editing, run
 So in Claude Code:
 - `/model opus` → `claude-opus-5-5[1m]` (shows as **Claude Opus 5.5 (1M)**)
 - `/model sonnet` → `claude-sonnet-5-5[1m]` (shows as **Claude Sonnet 5.5 (1M)**)
-- `/model haiku` → `claude-haiku-5-5` (shows as **Claude Haiku 5.5**)
+- `/model haiku` → `mai-code-2` (shows as **MAI Code 2**)
 - `/model fable` → `gpt-6.2-astra[1m]` (shows as **GPT-6.2 Astra**)
 - **GPT-6.2 Sol (1M)** custom row → `gpt-6.2-sol[1m]`
-- New sessions default directly to `gpt-56-sol-ultra[1m]` (no picker row; while
-  it's the active model Claude Code shows it as an extra row, and you can
-  always select it with `/model gpt-56-sol-ultra[1m]`)
+- New sessions default to `opus` (Claude Opus 5.5, 1M). Sol Ultra has no
+  picker row; select it with `/model gpt-56-sol-ultra[1m]`
 
 Claude Code's picker also adds its own **Default** row, plus a temporary row for
 the current session's model when that model isn't one of the configured slots.

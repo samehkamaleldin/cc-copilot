@@ -8,7 +8,7 @@
   "aliases": {
     "opus": "claude-opus-5-5[1m]",
     "sonnet": "claude-sonnet-5-5[1m]",
-    "haiku": "claude-haiku-5-5",
+    "haiku": "mai-code-2",
     "fable": "gpt-6.2-astra[1m]",
     "gpt-56-sol": "gpt-5.6-sol",
     "gpt-56-sol-ultra": "gpt-5.6-sol",
@@ -25,20 +25,20 @@
   "tierLabels": {
     "opus": { "name": "Claude Opus 5.5 (1M)", "description": "Claude Opus 5.5 via GitHub Copilot - 1M context" },
     "sonnet": { "name": "Claude Sonnet 5.5 (1M)", "description": "Claude Sonnet 5.5 via GitHub Copilot - 1M context" },
-    "haiku": { "name": "Claude Haiku 5.5", "description": "Claude Haiku 5.5 via GitHub Copilot - fast / background" },
+    "haiku": { "name": "MAI Code 2", "description": "Microsoft MAI Code 2 via GitHub Copilot - fast / background" },
     "fable": { "name": "GPT-6.2 Astra", "description": "GPT-6.2 Astra via GitHub Copilot - 1M context" }
   },
-  "//customModelOption": "One extra row added to Claude Code's /model picker via ANTHROPIC_CUSTOM_MODEL_OPTION. Foundry mode supports a single custom option; additional models remain reachable by typing their id in /model. The [1m] suffix budgets the 1M window (stripped by the shim before Copilot).   This slot exposes GPT-6.2 Sol; Sol Ultra stays the new-session default (reachable via /model gpt-56-sol-ultra[1m]).",
+  "//customModelOption": "One extra row added to Claude Code's /model picker via ANTHROPIC_CUSTOM_MODEL_OPTION. Foundry mode supports a single custom option; additional models remain reachable by typing their id in /model. The [1m] suffix budgets the 1M window (stripped by the shim before Copilot).   This slot exposes GPT-6.2 Sol; Sol Ultra is reachable via /model gpt-56-sol-ultra[1m].",
   "customModelOption": {
       "id": "gpt-6.2-sol[1m]",
       "name": "GPT-6.2 Sol (1M)",
       "description": "GPT-6.2 Sol via GitHub Copilot - 1M context"
   },
   "//defaultModel": "Session default written to the Claude `model` setting.",
-  "defaultModel": "gpt-56-sol-ultra[1m]",
+  "defaultModel": "opus",
 
   "//responsesApiModels": "Models that ONLY work on Copilot's /v1/responses endpoint (OpenAI Responses API). The shim translates Anthropic Messages <-> Responses for these.",
-  "responsesApiModels": ["gpt-5.6-sol", "gpt-5.6-luna", "gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-astra", "gpt-6.2-sol"],
+  "responsesApiModels": ["gpt-5.6-sol", "gpt-5.6-luna", "gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-astra", "gpt-6.2-sol", "mai-code-2"],
 
   "//discovery": "Curated model list exposed on GET /v1/models. `id` matches copilot-api's upstream (dotted) id; `canonical` is the dashed id Claude Code recognises. Non-claude ids are re-exposed under a synthetic 'anthropic-copilot-' prefix so Claude Code's gateway discovery keeps them. Discovery is OFF in Foundry mode (the default), so this is used only if you switch to gateway mode.",
   "discovery": [
@@ -50,6 +50,7 @@
     { "id": "gpt-6.1-terra",    "canonical": "gpt-61-terra",     "name": "GPT-6.1 Terra" },
     { "id": "gpt-6.2-astra",    "canonical": "gpt-6.2-astra",    "name": "GPT-6.2 Astra" },
     { "id": "gpt-6.2-sol",      "canonical": "gpt-6.2-sol",      "name": "GPT-6.2 Sol" },
-    { "id": "gpt-6-luna",       "canonical": "gpt-6-luna",       "name": "GPT-6 Luna" }
+    { "id": "gpt-6-luna",       "canonical": "gpt-6-luna",       "name": "GPT-6 Luna" },
+    { "id": "mai-code-2",       "canonical": "mai-code-2",       "name": "MAI Code 2" }
   ]
 }

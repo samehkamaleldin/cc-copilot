@@ -123,15 +123,16 @@ test("checkModels does not compare across families", () => {
 
 /* ------------------------------ bundled config ----------------------------- */
 
-test("bundled config exposes GPT-6.2 Astra and GPT-6.2 Sol while keeping Sol Ultra as the default", () => {
+test("bundled config exposes GPT-6.2 Astra and GPT-6.2 Sol, MAI Code 2 on haiku, and Opus as the default", () => {
   const models = JSON.parse(fs.readFileSync(new URL("../config/models.json", import.meta.url), "utf8"));
   assert.equal(models.aliases.fable, "gpt-6.2-astra[1m]");
   assert.equal(models.tierLabels.fable.name, "GPT-6.2 Astra");
   assert.equal(models.aliases.opus, "claude-opus-5-5[1m]");
   assert.equal(models.tierLabels.opus.name, "Claude Opus 5.5 (1M)");
   assert.equal(models.customModelOption.id, "gpt-6.2-sol[1m]");
-  assert.equal(models.defaultModel, "gpt-56-sol-ultra[1m]");
-  for (const id of ["gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"]) assert.ok(models.responsesApiModels.includes(id));
+  assert.equal(models.defaultModel, "opus");
+  assert.equal(models.aliases.haiku, "mai-code-2");
+  for (const id of ["gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "mai-code-2"]) assert.ok(models.responsesApiModels.includes(id));
   assert.equal(models.reasoningEffortOverrides["gpt-56-sol-ultra"], "max");
   assert.equal(models.reasoningEffortOverrides.fable, undefined);
 });
