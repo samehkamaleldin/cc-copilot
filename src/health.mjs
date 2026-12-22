@@ -41,14 +41,16 @@ export function normalizeModelId(id) {
 }
 
 /**
- * Split a model id into family + numeric version, e.g.
- * "claude-opus-4.8" -> { family: "claude-opus", version: [4, 8] }.
- * Returns null when there's no trailing version to compare.
+ * Split a model id into family + numeric version. The version may be trailing
+ * or followed by a name suffix, which stays part of the family:
+ * "claude-opus-4.8" -> { family: "claude-opus", version: [4, 8] }
+ * "gpt-6.2-astra"   -> { family: "gpt-astra",   version: [6, 2] }
+ * Returns null when there's no version to compare.
  */
 export function parseModelVersion(id) {
-  const m = /^(.*?)-(\d+(?:\.\d+)*)$/.exec(normalizeModelId(id));
+  const m = /^(.*?)-(\d+(?:\.\d+)*)(-[a-z][a-z-]*)?$/.exec(normalizeModelId(id));
   if (!m) return null;
-  return { family: m[1], version: m[2].split(".").map(Number) };
+  return { family: m[1] + (m[3] ?? ""), version: m[2].split(".").map(Number) };
 }
 
 /** Compare two version arrays like [4,8] vs [5]. Returns -1, 0 or 1. */

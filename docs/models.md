@@ -23,10 +23,10 @@ User config is merged over the bundled defaults. After editing, run
   // Dashed ids (claude-opus-4-8) make Claude Code label them correctly.
   // The [1m] suffix asks Claude Code to budget the 1M window; the shim strips it.
   "aliases": {
-    "opus":   "claude-opus-5-5[1m]",
-    "sonnet": "claude-sonnet-5-5[1m]",
+    "opus":   "claude-opus-5-6[1m]",
+    "sonnet": "claude-sonnet-5-6[1m]",
     "haiku":  "mai-code-2",
-    "fable":  "gpt-6.2-astra[1m]",
+    "fable":  "gpt-6.3-astra[1m]",
     "gpt-56-sol":       "gpt-5.6-sol",
     "gpt-56-sol-ultra": "gpt-5.6-sol",
     "gpt-56-luna":      "gpt-5.6-luna",
@@ -44,16 +44,16 @@ User config is merged over the bundled defaults. After editing, run
   "defaultModel": "opus",
 
   // Models that ONLY work on Copilot's /v1/responses endpoint.
-  "responsesApiModels": ["gpt-5.6-sol", "gpt-5.6-luna", "gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-astra", "gpt-6.2-sol", "mai-code-2"],
+  "responsesApiModels": ["gpt-5.6-sol", "gpt-5.6-luna", "gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-astra", "gpt-6.3-astra", "gpt-6.2-sol", "mai-code-2"],
 
   // Optional display name/description for a tier row in the /model picker
   // (emits ANTHROPIC_DEFAULT_<TIER>_MODEL_NAME/_DESCRIPTION). Without a label,
-  // Claude Code shows the raw id (e.g. "claude-opus-5-5[1m]").
+  // Claude Code shows the raw id (e.g. "claude-opus-5-6[1m]").
   "tierLabels": {
-    "opus":   { "name": "Claude Opus 5.5 (1M)", "description": "Claude Opus 5.5 via GitHub Copilot - 1M context" },
-    "sonnet": { "name": "Claude Sonnet 5.5 (1M)", "description": "Claude Sonnet 5.5 via GitHub Copilot - 1M context" },
+    "opus":   { "name": "Claude Opus 5.6 (1M)", "description": "Claude Opus 5.6 via GitHub Copilot - 1M context" },
+    "sonnet": { "name": "Claude Sonnet 5.6 (1M)", "description": "Claude Sonnet 5.6 via GitHub Copilot - 1M context" },
     "haiku":  { "name": "MAI Code 2", "description": "Microsoft MAI Code 2 via GitHub Copilot - fast / background" },
-    "fable":  { "name": "GPT-6.2 Astra", "description": "GPT-6.2 Astra via GitHub Copilot - 1M context" }
+    "fable":  { "name": "GPT-6.3 Astra", "description": "GPT-6.3 Astra via GitHub Copilot - 1M context" }
   },
 
   // One extra /model picker row (Foundry supports a single custom option).
@@ -69,13 +69,14 @@ User config is merged over the bundled defaults. After editing, run
   // Claude Code recognises; non-claude ids get a synthetic prefix so discovery
   // keeps them.
   "discovery": [
-    { "id": "claude-opus-5.5",  "canonical": "claude-opus-5-5",  "name": "Claude Opus 5.5" },
-    { "id": "claude-sonnet-5.5", "canonical": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5" },
+    { "id": "claude-opus-5.6",  "canonical": "claude-opus-5-6",  "name": "Claude Opus 5.6" },
+    { "id": "claude-sonnet-5.6", "canonical": "claude-sonnet-5-6", "name": "Claude Sonnet 5.6" },
     { "id": "claude-haiku-5.5", "canonical": "claude-haiku-5-5", "name": "Claude Haiku 5.5" },
     { "id": "gpt-5.6-sol",      "canonical": "gpt-56-sol",       "name": "GPT-5.6 Sol" },
     { "id": "gpt-5.6-luna",     "canonical": "gpt-56-luna",      "name": "GPT-5.6 Luna" },
     { "id": "gpt-6.1-terra",    "canonical": "gpt-61-terra",     "name": "GPT-6.1 Terra" },
     { "id": "gpt-6.2-astra",    "canonical": "gpt-6.2-astra",    "name": "GPT-6.2 Astra" },
+    { "id": "gpt-6.3-astra",    "canonical": "gpt-6.3-astra",    "name": "GPT-6.3 Astra" },
     { "id": "gpt-6.2-sol",      "canonical": "gpt-6.2-sol",      "name": "GPT-6.2 Sol" }
   ]
 }
@@ -90,14 +91,14 @@ User config is merged over the bundled defaults. After editing, run
   "CLAUDE_CODE_USE_FOUNDRY": "1",
   "ANTHROPIC_FOUNDRY_BASE_URL": "http://localhost:4142",
   "ANTHROPIC_FOUNDRY_API_KEY": "cc-copilot",
-  "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5[1m]",
-  "ANTHROPIC_DEFAULT_OPUS_MODEL_NAME": "Claude Opus 5.5 (1M)",
-  "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5[1m]",
-  "ANTHROPIC_DEFAULT_SONNET_MODEL_NAME": "Claude Sonnet 5.5 (1M)",
+  "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-6[1m]",
+  "ANTHROPIC_DEFAULT_OPUS_MODEL_NAME": "Claude Opus 5.6 (1M)",
+  "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-6[1m]",
+  "ANTHROPIC_DEFAULT_SONNET_MODEL_NAME": "Claude Sonnet 5.6 (1M)",
   "ANTHROPIC_DEFAULT_HAIKU_MODEL": "mai-code-2",
   "ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME": "MAI Code 2",
-  "ANTHROPIC_DEFAULT_FABLE_MODEL": "gpt-6.2-astra[1m]",
-  "ANTHROPIC_DEFAULT_FABLE_MODEL_NAME": "GPT-6.2 Astra",
+  "ANTHROPIC_DEFAULT_FABLE_MODEL": "gpt-6.3-astra[1m]",
+  "ANTHROPIC_DEFAULT_FABLE_MODEL_NAME": "GPT-6.3 Astra",
   "ANTHROPIC_CUSTOM_MODEL_OPTION": "gpt-6.2-sol[1m]",
   "ANTHROPIC_CUSTOM_MODEL_OPTION_NAME": "GPT-6.2 Sol (1M)",
   "ANTHROPIC_CUSTOM_MODEL_OPTION_DESCRIPTION": "GPT-6.2 Sol via GitHub Copilot - 1M context"
@@ -106,18 +107,18 @@ User config is merged over the bundled defaults. After editing, run
 ```
 
 So in Claude Code:
-- `/model opus` → `claude-opus-5-5[1m]` (shows as **Claude Opus 5.5 (1M)**)
-- `/model sonnet` → `claude-sonnet-5-5[1m]` (shows as **Claude Sonnet 5.5 (1M)**)
+- `/model opus` → `claude-opus-5-6[1m]` (shows as **Claude Opus 5.6 (1M)**)
+- `/model sonnet` → `claude-sonnet-5-6[1m]` (shows as **Claude Sonnet 5.6 (1M)**)
 - `/model haiku` → `mai-code-2` (shows as **MAI Code 2**)
-- `/model fable` → `gpt-6.2-astra[1m]` (shows as **GPT-6.2 Astra**)
+- `/model fable` → `gpt-6.3-astra[1m]` (shows as **GPT-6.3 Astra**)
 - **GPT-6.2 Sol (1M)** custom row → `gpt-6.2-sol[1m]`
-- New sessions default to `opus` (Claude Opus 5.5, 1M). Sol Ultra has no
+- New sessions default to `opus` (Claude Opus 5.6, 1M). Sol Ultra has no
   picker row; select it with `/model gpt-56-sol-ultra[1m]`
 
 Claude Code's picker also adds its own **Default** row, plus a temporary row for
 the current session's model when that model isn't one of the configured slots.
 
-You can also select a model by full id, e.g. `/model claude-opus-5-5`, or type
+You can also select a model by full id, e.g. `/model claude-opus-5-6`, or type
 any GPT alias directly: `/model gpt-61-terra` (200K) or
 `/model gpt-61-terra[1m]` (1M).
 
@@ -161,6 +162,6 @@ Not every listed model is usable: some are blocked on `/chat/completions`
 
 For Responses-API models, Claude Code's effort level
 (`/effort low|medium|high|xhigh|max`) is forwarded as `reasoning.effort`.
-GPT-5.6 and GPT-6.2 Astra support `max`; models with a lower ceiling are clamped
+GPT-5.6 and GPT-6.x Astra support `max`; models with a lower ceiling are clamped
 to `xhigh`. The Sol Ultra alias forces `max`. Claude models use their native
 adaptive thinking.

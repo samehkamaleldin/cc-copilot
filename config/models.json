@@ -6,10 +6,10 @@
   },
   "//aliases": "Claude Code tier aliases -> real Copilot model id. Dashed canonical ids make Claude Code label them correctly (e.g. 'Opus 4.8'). The [1m] suffix asks Claude Code to budget the 1M context window; the shim strips it before the request reaches Copilot.",
   "aliases": {
-    "opus": "claude-opus-5-5[1m]",
-    "sonnet": "claude-sonnet-5-5[1m]",
+    "opus": "claude-opus-5-6[1m]",
+    "sonnet": "claude-sonnet-5-6[1m]",
     "haiku": "mai-code-2",
-    "fable": "gpt-6.2-astra[1m]",
+    "fable": "gpt-6.3-astra[1m]",
     "gpt-56-sol": "gpt-5.6-sol",
     "gpt-56-sol-ultra": "gpt-5.6-sol",
     "gpt-56-luna": "gpt-5.6-luna",
@@ -17,16 +17,16 @@
     "gpt-62-sol": "gpt-6.2-sol",
     "gpt-6-luna": "gpt-6-luna"
   },
-  "//reasoningEffortOverrides": "Virtual model aliases that always use a specific Responses API reasoning effort. Sol Ultra is the regular Sol deployment with max reasoning. (Fable is GPT-6.2 Astra with effort left to /effort, so it is not pinned here.)",
+  "//reasoningEffortOverrides": "Virtual model aliases that always use a specific Responses API reasoning effort. Sol Ultra is the regular Sol deployment with max reasoning. (Fable is GPT-6.3 Astra with effort left to /effort, so it is not pinned here.)",
   "reasoningEffortOverrides": {
     "gpt-56-sol-ultra": "max"
   },
   "//tierLabels": "Optional display name/description for a tier row in Claude Code's /model picker (ANTHROPIC_DEFAULT_<TIER>_MODEL_NAME/_DESCRIPTION). Used when a tier is repurposed to a non-obvious model (e.g. Fable -> a GPT model).",
   "tierLabels": {
-    "opus": { "name": "Claude Opus 5.5 (1M)", "description": "Claude Opus 5.5 via GitHub Copilot - 1M context" },
-    "sonnet": { "name": "Claude Sonnet 5.5 (1M)", "description": "Claude Sonnet 5.5 via GitHub Copilot - 1M context" },
+    "opus": { "name": "Claude Opus 5.6 (1M)", "description": "Claude Opus 5.6 via GitHub Copilot - 1M context" },
+    "sonnet": { "name": "Claude Sonnet 5.6 (1M)", "description": "Claude Sonnet 5.6 via GitHub Copilot - 1M context" },
     "haiku": { "name": "MAI Code 2", "description": "Microsoft MAI Code 2 via GitHub Copilot - fast / background" },
-    "fable": { "name": "GPT-6.2 Astra", "description": "GPT-6.2 Astra via GitHub Copilot - 1M context" }
+    "fable": { "name": "GPT-6.3 Astra", "description": "GPT-6.3 Astra via GitHub Copilot - 1M context" }
   },
   "//customModelOption": "One extra row added to Claude Code's /model picker via ANTHROPIC_CUSTOM_MODEL_OPTION. Foundry mode supports a single custom option; additional models remain reachable by typing their id in /model. The [1m] suffix budgets the 1M window (stripped by the shim before Copilot).   This slot exposes GPT-6.2 Sol; Sol Ultra is reachable via /model gpt-56-sol-ultra[1m].",
   "customModelOption": {
@@ -38,17 +38,18 @@
   "defaultModel": "opus",
 
   "//responsesApiModels": "Models that ONLY work on Copilot's /v1/responses endpoint (OpenAI Responses API). The shim translates Anthropic Messages <-> Responses for these.",
-  "responsesApiModels": ["gpt-5.6-sol", "gpt-5.6-luna", "gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-astra", "gpt-6.2-sol", "mai-code-2"],
+  "responsesApiModels": ["gpt-5.6-sol", "gpt-5.6-luna", "gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-astra", "gpt-6.3-astra", "gpt-6.2-sol", "mai-code-2"],
 
   "//discovery": "Curated model list exposed on GET /v1/models. `id` matches copilot-api's upstream (dotted) id; `canonical` is the dashed id Claude Code recognises. Non-claude ids are re-exposed under a synthetic 'anthropic-copilot-' prefix so Claude Code's gateway discovery keeps them. Discovery is OFF in Foundry mode (the default), so this is used only if you switch to gateway mode.",
   "discovery": [
-    { "id": "claude-opus-5.5",  "canonical": "claude-opus-5-5",  "name": "Claude Opus 5.5" },
-    { "id": "claude-sonnet-5.5", "canonical": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5" },
+    { "id": "claude-opus-5.6",  "canonical": "claude-opus-5-6",  "name": "Claude Opus 5.6" },
+    { "id": "claude-sonnet-5.6", "canonical": "claude-sonnet-5-6", "name": "Claude Sonnet 5.6" },
     { "id": "claude-haiku-5.5", "canonical": "claude-haiku-5-5", "name": "Claude Haiku 5.5" },
     { "id": "gpt-5.6-sol",      "canonical": "gpt-56-sol",       "name": "GPT-5.6 Sol" },
     { "id": "gpt-5.6-luna",     "canonical": "gpt-56-luna",      "name": "GPT-5.6 Luna" },
     { "id": "gpt-6.1-terra",    "canonical": "gpt-61-terra",     "name": "GPT-6.1 Terra" },
     { "id": "gpt-6.2-astra",    "canonical": "gpt-6.2-astra",    "name": "GPT-6.2 Astra" },
+    { "id": "gpt-6.3-astra",    "canonical": "gpt-6.3-astra",    "name": "GPT-6.3 Astra" },
     { "id": "gpt-6.2-sol",      "canonical": "gpt-6.2-sol",      "name": "GPT-6.2 Sol" },
     { "id": "gpt-6-luna",       "canonical": "gpt-6-luna",       "name": "GPT-6 Luna" },
     { "id": "mai-code-2",       "canonical": "mai-code-2",       "name": "MAI Code 2" }
